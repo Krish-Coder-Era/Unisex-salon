@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Your Saloon - Premium Unisex Salon in Delhi. Expert hair, skin & grooming services for men and women. Book instantly via WhatsApp or Call.">
+    <title>Your Saloon | Premium Unisex Salon • Delhi</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Poppins:wght@400;500;600&amp;display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Poppins:wght@400;500;600&amp;display=swap');
+
+        :root {
+            --gold: #d4af77;
+        }
+
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+
+        .tailwind-configured {
+            font-family: 'Poppins', system_ui, sans-serif;
+        }
+
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .dark-bg {
+            background: linear-gradient(180deg, #111111 0%, #1a1a1a 100%);
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(17, 17, 17, 0.65), rgba(17, 17, 17, 0.75)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a9c?auto=format&fit=crop&q=90');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .section-header {
+            position: relative;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: #d4af77;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 9999px;
+        }
+
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgb(212 175 119 / 0.25);
+        }
+
+        .gallery-img {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.08);
+            filter: brightness(1.15);
+        }
+
+        .floating-whatsapp {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(to right, #d4af77 var(--scroll), transparent var(--scroll));
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        .navbar {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+
+<body class="tailwind-configured dark-bg text-white overflow-x-hidden">
+    <!-- SCROLL PROGRESS BAR -->
+    <div id="scrollProgress" class="scroll-progress w-0"></div>
+
+    <!-- STICKY NAVBAR -->
+    <nav id="navbar" class="navbar sticky top-0 z-50 glass border-b border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-6 lg:px-12">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-9 h-9 bg-[#d4af77] rounded-2xl flex items-center justify-center shadow-inner">
+                        <i class="fa-solid fa-scissors text-[#111111] text-2xl rotate-12"></i>
+                    </div>
+                    <h1 class="heading-font text-3xl tracking-[-1px] font-semibold">Your Saloon</h1>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-9 text-sm font-medium uppercase tracking-widest">
+                    <a href="#hero" onclick="smoothScrollTo('hero')"
+                        class="hover:text-[#d4af77] flex items-center gap-x-1">
+                        <i class="fa-solid fa-home text-xs"></i>
+                        HOME
+                    </a>
+                    <a href="#services" onclick="smoothScrollTo('services')" class="hover:text-[#d4af77]">SERVICES</a>
+                    <a href="#why-us" onclick="smoothScrollTo('why-us')" class="hover:text-[#d4af77]">WHY US</a>
+                    <a href="#gallery" onclick="smoothScrollTo('gallery')" class="hover:text-[#d4af77]">GALLERY</a>
+                    <a href="#testimonials" onclick="smoothScrollTo('testimonials')"
+                        class="hover:text-[#d4af77]">TESTIMONIALS</a>
+                    <a href="#contact" onclick="smoothScrollTo('contact')" class="hover:text-[#d4af77]">CONTACT</a>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="hidden md:flex items-center gap-x-4">
+                    <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20book%20an%20appointment%20at%20Your%20Saloon"
+                        target="_blank"
+                        class="flex items-center gap-x-2 bg-[#d4af77] hover:bg-amber-300 text-[#111111] font-semibold px-6 py-3 rounded-3xl text-sm uppercase tracking-widest shadow-lg shadow-[#d4af77]/30">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        BOOK ON WHATSAPP
+                    </a>
+                    <a href="tel:+919999999999"
+                        class="flex items-center gap-x-2 border border-white/30 hover:border-[#d4af77] hover:text-[#d4af77] font-medium px-6 py-3 rounded-3xl text-sm uppercase tracking-widest">
+                        <i class="fa-solid fa-phone text-lg"></i>
+                        CALL NOW
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger -->
+                <button id="mobileMenuBtn"
+                    class="md:hidden w-11 h-11 flex items-center justify-center text-2xl hover:text-[#d4af77]">
+                    <i id="hamburgerIcon" class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu"
+                class="hidden md:hidden glass border-t border-white/10 py-6 px-6 text-sm font-medium uppercase tracking-widest flex flex-col gap-y-6">
+                <a href="#hero" onclick="smoothScrollTo('hero');toggleMobileMenu()"
+                    class="flex items-center justify-between py-2">
+                    HOME <i class="fa-solid fa-chevron-right text-xs"></i>
+                </a>
+                <a href="#services" onclick="smoothScrollTo('services');toggleMobileMenu()"
+                    class="flex items-center justify-between py-2">SERVICES</a>
+                <a href="#why-us" onclick="smoothScrollTo('why-us');toggleMobileMenu()"
+                    class="flex items-center justify-between py-2">WHY US</a>
+                <a href="#gallery" onclick="smoothScrollTo('gallery');toggleMobileMenu()"
+                    class="flex items-center justify-between py-2">GALLERY</a>
+                <a href="#testimonials" onclick="smoothScrollTo('testimonials');toggleMobileMenu()"
+                    class="flex items-center justify-between py-2">TESTIMONIALS</a>
+                <a href="#contact" onclick="smoothScrollTo('contact');toggleMobileMenu()"
+                    class="flex items-center justify-between py-2">CONTACT</a>
+
+                <div class="pt-6 border-t border-white/10 flex flex-col gap-y-4">
+                    <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20book%20an%20appointment%20at%20Your%20Saloon"
+                        target="_blank"
+                        class="flex justify-center items-center gap-x-3 bg-[#d4af77] text-[#111111] py-4 rounded-3xl font-semibold text-base shadow-lg">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        BOOK ON WHATSAPP
+                    </a>
+                    <a href="tel:+919999999999"
+                        class="flex justify-center items-center gap-x-3 border border-white/40 py-4 rounded-3xl font-semibold text-base">
+                        <i class="fa-solid fa-phone"></i>
+                        CALL +91 99999 99999
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-bg min-h-screen flex items-center relative">
+        <div class="max-w-screen-2xl mx-auto px-6 lg:px-12 py-24 md:py-0">
+            <div class="max-w-2xl">
+                <div
+                    class="inline-flex items-center gap-x-2 bg-white/10 text-white text-sm font-medium tracking-widest px-5 py-2 rounded-3xl mb-6 glass">
+                    <div class="w-2 h-2 bg-[#d4af77] rounded-full animate-pulse"></div>
+                    NOW OPEN IN DELHI
+                </div>
+
+                <h1 class="heading-font text-6xl md:text-7xl leading-none font-semibold tracking-[-2px] mb-6">
+                    Transform Your Look<br>with Expert Care
+                </h1>
+
+                <p class="text-xl md:text-2xl text-white/90 mb-10 max-w-md">
+                    Premium Hair, Skin &amp; Grooming Services for Men &amp; Women
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+                    <!-- WhatsApp CTA -->
+                    <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20book%20an%20appointment%20at%20Your%20Saloon"
+                        target="_blank"
+                        class="group flex-1 md:flex-none bg-[#d4af77] hover:bg-amber-300 text-[#111111] font-semibold text-lg px-10 py-6 rounded-3xl flex items-center justify-center gap-x-4 shadow-2xl shadow-[#d4af77]/40 hover:shadow-[#d4af77]/60">
+                        <i class="fa-brands fa-whatsapp text-3xl group-active:scale-110"></i>
+                        <div>
+                            <span class="block text-sm uppercase tracking-[1px]">Instant Booking</span>
+                            <span class="text-2xl">Book on WhatsApp</span>
+                        </div>
+                    </a>
+
+                    <!-- Call CTA -->
+                    <a href="tel:+919999999999"
+                        class="group flex-1 md:flex-none border-2 border-white/80 hover:border-[#d4af77] text-white hover:text-[#d4af77] font-semibold text-lg px-10 py-6 rounded-3xl flex items-center justify-center gap-x-4">
+                        <i class="fa-solid fa-phone text-3xl group-active:scale-110"></i>
+                        <div>
+                            <span class="block text-sm uppercase tracking-[1px]">Speak to our team</span>
+                            <span class="text-2xl">Call Now • +91 99999 99999</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="mt-12 flex items-center gap-x-8 text-sm">
+                    <div class="flex items-center gap-x-2">
+                        <i class="fa-solid fa-star text-[#d4af77]"></i>
+                        <i class="fa-solid fa-star text-[#d4af77]"></i>
+                        <i class="fa-solid fa-star text-[#d4af77]"></i>
+                        <i class="fa-solid fa-star text-[#d4af77]"></i>
+                        <i class="fa-solid fa-star text-[#d4af77]"></i>
+                        <span class="font-medium">4.98 • 312 Google Reviews</span>
+                    </div>
+                    <div class="h-3 w-px bg-white/30"></div>
+                    <p class="text-white/70">Unisex • Luxury • Hygienic</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trust badges bottom right -->
+        <div
+            class="hidden xl:flex absolute bottom-12 right-12 glass rounded-3xl px-8 py-4 items-center gap-x-8 text-xs uppercase tracking-widest font-medium">
+            <div class="flex items-center gap-x-2">
+                <i class="fa-solid fa-certificate text-[#d4af77]"></i>
+                CERTIFIED
+            </div>
+            <div class="flex items-center gap-x-2">
+                <i class="fa-solid fa-leaf text-[#d4af77]"></i>
+                PREMIUM PRODUCTS
+            </div>
+            <div class="flex items-center gap-x-2">
+                <i class="fa-solid fa-shield-halved text-[#d4af77]"></i>
+                100% HYGIENIC
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="hidden md:flex absolute bottom-12 left-1/2 flex-col items-center gap-y-2 text-xs tracking-widest">
+            <span>SCROLL FOR EXCELLENCE</span>
+            <i class="fa-solid fa-chevron-down animate-bounce text-[#d4af77]"></i>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-24 max-w-screen-2xl mx-auto px-6 lg:px-12">
+        <div class="text-center mb-16">
+            <span class="px-4 py-1.5 text-xs font-medium tracking-[2px] bg-white/10 rounded-3xl">OUR SIGNATURE
+                SERVICES</span>
+            <h2 class="heading-font text-5xl mt-4">Expert care tailored for you</h2>
+            <p class="text-white/70 max-w-md mx-auto mt-3">From classic cuts to luxurious treatments — every service is
+                designed to make you feel extraordinary.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
+
+            <!-- Service 1 -->
+            <div class="service-card glass rounded-3xl p-8 border border-white/10 hover:border-[#d4af77]/30">
+                <div
+                    class="w-14 h-14 bg-[#d4af77]/10 text-[#d4af77] flex items-center justify-center rounded-2xl mb-8 text-3xl">
+                    ✂️
+                </div>
+                <h3 class="text-2xl font-semibold mb-3">Haircut &amp; Styling</h3>
+                <p class="text-white/70 mb-8">Precision cuts, modern styles &amp; expert colouring for men and women.
+                </p>
+                <div class="flex justify-between items-end">
+                    <div>
+                        <span class="text-xs text-white/50">Starting at</span>
+                        <span class="block text-3xl font-semibold text-[#d4af77]">₹1,299</span>
+                    </div>
+                    <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20book%20Haircut%20%26%20Styling%20at%20Your%20Saloon"
+                        target="_blank" class="text-sm font-semibold flex items-center gap-x-2 hover:gap-x-3">
+                        BOOK NOW
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card glass rounded-3xl p-8 border border-white/10 hover:border-[#d4af77]/30">
+                <div
+                    class="w-14 h-14 bg-[#d4af77]/10 text-[#d4af77] flex items-center justify-center rounded-2xl mb-8 text-3xl">
+                    💆‍♀️
+                </div>
+                <h3 class="text-2xl font-semibold mb-3">Hair Spa &amp; Treatments</h3>
+                <p class="text-white/70 mb-8">Deep nourishment, keratin, anti-dandruff &amp; damage repair therapies.
+                </p>
+                <div class="flex justify-between items-end">
+                    <div>
+                        <span class="text-xs text-white/50">Starting at</span>
+                        <span class="block text-3xl font-semibold text-[#d4af77]">₹2,499</span>
+                    </div>
+                    <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20book%20Hair%20Spa%20%26%20Treatments%20at%20Your%20Saloon"
+                        target="_blank" class="text-sm font-semibold flex items-center gap-x-2 hover:gap-x-3">
+                        BOOK NOW
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card glass rounded-3xl p-8 border border-white/10 hover:border-[#d4af77]/30">
+                <div
+                    class="w-14 h-14 bg-[#d4af77]/10 text-[#d4af77] flex items-center justify-center rounded-2xl mb-8 text-3xl">
+                    🧴
+                </div>
+                <h3 class="text-2xl font-semibold mb-3">Skin Care &amp; Facials</h3>
+                <p class="text-white/70 mb-8">Hydrating, brightening, anti-ageing &amp; acne-clearing facials.</p>
+                <div class="flex justify-between items-end">
+                    <div>
+                        <span class="text-xs text-white/50">Starting at</span>
+                        <span class="block text-3xl font-semibold text-[#d4af77]">₹1,799</span>
+                    </div>
+                    <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20book%20Skin%20Care%20%26%20Facials%20at%20Your%20Saloon"
+                        target="_blank" class="text-sm font-semibold flex items-center gap-x-2 hover:gap-x-3">
+                        BOOK NOW
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card glass rounded-3xl p-8 border border-white/10 hover:border-[#d4af77]/30">
+                <div
+                    class="w-14 h-14 bg-[#d4af77]/10 text-[#d4af77] flex items-center justify-center rounded-2xl mb-8 text-3xl">
+                    💄
+                </div>
+                <h3 class="text-2xl font-semibold mb-3">Bridal &amp; Makeup</h3>
+                <p class="text-white/70 mb-8">Bridal makeup, party looks, airbrush &amp; HD makeup artistry.</p>
+                <div class="flex justify-between items-end">
+                    <div>
+                        <span class="text-xs text-white/50">Starting at</span>
+                        <span class="block text-3xl font-semibold text-[#d4af77]">₹4,999</span>
+                    </div>
+                    <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20book%20Bridal%20%26%20Makeup%20at%20Your%20Saloon"
+                        target="_blank" class="text-sm font-semibold flex items-center gap-x-2 hover:gap-x-3">
+                        BOOK NOW
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="service-card glass rounded-3xl p-8 border border-white/10 hover:border-[#d4af77]/30">
+                <div
+                    class="w-14 h-14 bg-[#d4af77]/10 text-[#d4af77] flex items-center justify-center rounded-2xl mb-8 text-3xl">
+                    🪒
+                </div>
+                <h3 class="text-2xl font-semibold mb-3">Grooming for Men</h3>
+                <p class="text-white/70 mb-8">Beard sculpting, luxury shaves, hair restoration &amp; skin revival.</p>
+                <div class="flex justify-between items-end">
+                    <div>
+                        <span class="text-xs text-white/50">Starting at</span>
+                        <span class="block text-3xl font-semibold text-[#d4af77]">₹899</span>
+                    </div>
+                    <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20book%20Grooming%20for%20Men%20at%20Your%20Saloon"
+                        target="_blank" class="text-sm font-semibold flex items-center gap-x-2 hover:gap-x-3">
+                        BOOK NOW
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section id="why-us" class="py-20 bg-[#111111]">
+        <div class="max-w-screen-2xl mx-auto px-6 lg:px-12">
+            <div class="grid md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-5">
+                    <span class="text-[#d4af77] font-medium tracking-widest text-sm">EXCELLENCE GUARANTEED</span>
+                    <h2 class="heading-font text-5xl leading-none mt-3">Why Delhi trusts Your Saloon</h2>
+                    <p class="text-white/70 mt-6 text-lg">We combine centuries-old craftsmanship with modern luxury
+                        techniques.</p>
+                </div>
+
+                <div class="md:col-span-7 grid grid-cols-2 gap-6">
+                    <!-- Card 1 -->
+                    <div class="glass rounded-3xl p-8 flex gap-6">
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-[#d4af77] text-[#111111] rounded-2xl flex items-center justify-center text-3xl">
+                            👩‍🔬</div>
+                        <div>
+                            <h4 class="font-semibold text-xl mb-1">Certified Professionals</h4>
+                            <p class="text-white/70">International-trained stylists &amp; therapists with 8+ years
+                                experience.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="glass rounded-3xl p-8 flex gap-6">
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-[#d4af77] text-[#111111] rounded-2xl flex items-center justify-center text-3xl">
+                            🌿</div>
+                        <div>
+                            <h4 class="font-semibold text-xl mb-1">Premium Products</h4>
+                            <p class="text-white/70">Only L’Oréal, Kerastase, Moroccan Oil &amp; luxury organic brands
+                                used.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="glass rounded-3xl p-8 flex gap-6">
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-[#d4af77] text-[#111111] rounded-2xl flex items-center justify-center text-3xl">
+                            🧼</div>
+                        <div>
+                            <h4 class="font-semibold text-xl mb-1">Hygienic Environment</h4>
+                            <p class="text-white/70">Sterilised tools, single-use disposables &amp; HEPA air filtration.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="glass rounded-3xl p-8 flex gap-6">
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-[#d4af77] text-[#111111] rounded-2xl flex items-center justify-center text-3xl">
+                            💎</div>
+                        <div>
+                            <h4 class="font-semibold text-xl mb-1">Affordable Luxury</h4>
+                            <p class="text-white/70">5-star experience at prices that make luxury accessible to
+                                everyone.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="py-24 max-w-screen-2xl mx-auto px-6 lg:px-12">
+        <div class="flex justify-between items-baseline mb-12">
+            <div>
+                <span class="text-xs uppercase tracking-widest font-medium text-[#d4af77]">REAL TRANSFORMATIONS</span>
+                <h2 class="heading-font text-5xl">Moments of beauty</h2>
+            </div>
+            <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20book%20an%20appointment%20at%20Your%20Saloon"
+                target="_blank" class="hidden md:flex items-center text-sm font-semibold uppercase">
+                SEE MORE ON INSTAGRAM
+                <i class="fa-brands fa-instagram ml-3 text-xl"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <div class="overflow-hidden rounded-3xl aspect-video">
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&q=90"
+                    alt="Modern hair styling at Your Saloon" class="gallery-img w-full h-full object-cover">
+            </div>
+            <div class="overflow-hidden rounded-3xl aspect-video">
+                <img src="https://images.unsplash.com/photo-1625772299848-2c9c4c4c8e0f?auto=format&fit=crop&q=90"
+                    alt="Luxury salon interior" class="gallery-img w-full h-full object-cover">
+            </div>
+            <div class="overflow-hidden rounded-3xl aspect-video">
+                <img src="https://images.unsplash.com/photo-1615478509033-5c1b3c8a0c3c?auto=format&fit=crop&q=90"
+                    alt="Bridal makeup transformation" class="gallery-img w-full h-full object-cover">
+            </div>
+            <div class="overflow-hidden rounded-3xl aspect-video">
+                <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&q=90"
+                    alt="Men's grooming beard sculpt" class="gallery-img w-full h-full object-cover">
+            </div>
+            <div class="overflow-hidden rounded-3xl aspect-video">
+                <img src="https://images.unsplash.com/photo-1595475882486-3c6c6c8e0e0d?auto=format&fit=crop&q=90"
+                    alt="Hair spa treatment" class="gallery-img w-full h-full object-cover">
+            </div>
+            <div class="overflow-hidden rounded-3xl aspect-video">
+                <img src="https://images.unsplash.com/photo-1573497019940-6a5c1d6c4d4a?auto=format&fit=crop&q=90"
+                    alt="Skin glow facial results" class="gallery-img w-full h-full object-cover">
+            </div>
+            <div class="overflow-hidden rounded-3xl aspect-video">
+                <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&q=90"
+                    alt="Client transformation before &amp; after" class="gallery-img w-full h-full object-cover">
+            </div>
+            <div class="overflow-hidden rounded-3xl aspect-video">
+                <img src="https://images.unsplash.com/photo-1558618666-2c6c1b3c7d0c?auto=format&fit=crop&q=90"
+                    alt="Elegant salon ambiance" class="gallery-img w-full h-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="py-24 bg-[#111111]">
+        <div class="max-w-screen-2xl mx-auto px-6 lg:px-12">
+            <div class="text-center mb-12">
+                <h2 class="heading-font text-5xl">What our clients say</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="glass rounded-3xl p-8">
+                    <div class="flex text-[#d4af77] mb-6">
+                        ★★★★☆
+                    </div>
+                    <p class="text-lg italic mb-8">"Got my first keratin treatment here and I’m obsessed! My hair has
+                        never felt healthier. The team is so warm and professional."</p>
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-10 h-10 bg-rose-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">Anika Rao</div>
+                            <div class="text-xs text-white/60">Software Engineer • 3 days ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="glass rounded-3xl p-8">
+                    <div class="flex text-[#d4af77] mb-6">
+                        ★★★★★
+                    </div>
+                    <p class="text-lg italic mb-8">"Best beard grooming experience in Delhi. My wife keeps saying I look
+                        5 years younger! The luxury shave was pure bliss."</p>
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-10 h-10 bg-blue-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">Rohan Kapoor</div>
+                            <div class="text-xs text-white/60">Entrepreneur • 1 week ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="glass rounded-3xl p-8">
+                    <div class="flex text-[#d4af77] mb-6">
+                        ★★★★★
+                    </div>
+                    <p class="text-lg italic mb-8">"My bridal makeup was flawless. Every guest asked who did it! The
+                        skin prep facial before the wedding was a game changer."</p>
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-10 h-10 bg-amber-200 rounded-2xl"></div>
+                        <div>
+                            <div class="font-medium">Priya Malhotra</div>
+                            <div class="text-xs text-white/60">Bride • 2 weeks ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING TEASER (Optional but high-converting) -->
+    <div
+        class="max-w-screen-2xl mx-auto px-6 lg:px-12 py-12 bg-gradient-to-r from-[#111111] to-transparent border-y border-white/10">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="text-center md:text-left">
+                <span class="text-[#d4af77] uppercase text-sm font-semibold">LUXURY WITHOUT THE PRICE TAG</span>
+                <h3 class="heading-font text-4xl mt-2">Signature packages starting at just ₹2,999</h3>
+            </div>
+            <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20know%20more%20about%20your%20packages%20at%20Your%20Saloon"
+                target="_blank"
+                class="inline-flex items-center justify-center px-8 py-4 bg-white text-[#111111] rounded-3xl font-semibold text-lg gap-x-3 hover:scale-105">
+                <i class="fa-brands fa-whatsapp"></i>
+                GET FULL PRICE LIST ON WHATSAPP
+            </a>
+        </div>
+    </div>
+
+    <!-- CONTACT & LOCATION -->
+    <section id="contact" class="py-24 max-w-screen-2xl mx-auto px-6 lg:px-12">
+        <div class="grid md:grid-cols-12 gap-16">
+            <!-- Left Info -->
+            <div class="md:col-span-5">
+                <h2 class="heading-font text-5xl mb-8">Book your transformation today</h2>
+
+                <div class="space-y-8">
+                    <div class="flex gap-6">
+                        <i class="fa-solid fa-phone text-4xl text-[#d4af77] mt-1"></i>
+                        <div>
+                            <p class="uppercase text-xs tracking-widest text-white/60">Call us directly</p>
+                            <a href="tel:+919999999999" class="text-4xl font-semibold hover:text-[#d4af77]">+91 99999
+                                99999</a>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-6">
+                        <i class="fa-brands fa-whatsapp text-4xl text-[#d4af77] mt-1"></i>
+                        <div>
+                            <p class="uppercase text-xs tracking-widest text-white/60">Instant chat &amp; booking</p>
+                            <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20book%20an%20appointment%20at%20Your%20Saloon"
+                                target="_blank" class="text-4xl font-semibold hover:text-[#d4af77]">Chat on WhatsApp</a>
+                            <p class="text-sm text-white/60 mt-1">Reply in &lt; 60 seconds • 24×7 availability</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="uppercase text-xs tracking-widest text-white/60 mb-3">Business Hours</p>
+                        <div class="grid grid-cols-2 gap-y-2 text-sm">
+                            <div class="flex justify-between"><span class="font-medium">Monday –
+                                    Friday</span><span>10:00 AM – 8:30 PM</span></div>
+                            <div class="flex justify-between"><span class="font-medium">Saturday</span><span>9:00 AM –
+                                    9:00 PM</span></div>
+                            <div class="flex justify-between"><span class="font-medium">Sunday</span><span>10:00 AM –
+                                    7:00 PM</span></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-white/70">Your Saloon<br>Connaught Place, New Delhi, Delhi 110001</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right visual / quick actions -->
+            <div class="md:col-span-7 bg-[#1a1a1a] rounded-3xl p-10 flex flex-col justify-between min-h-[420px]">
+                <div>
+                    <h3 class="text-3xl font-semibold mb-6">Ready for your best look yet?</h3>
+                    <p class="text-white/70">Tap below to instantly connect with our team and secure your slot today.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 mt-auto">
+                    <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20book%20an%20appointment%20at%20Your%20Saloon"
+                        target="_blank"
+                        class="flex-1 text-center py-6 bg-[#d4af77] text-[#111111] rounded-3xl text-xl font-semibold flex items-center justify-center gap-x-4">
+                        <i class="fa-brands fa-whatsapp text-3xl"></i>
+                        <span>BOOK VIA WHATSAPP</span>
+                    </a>
+
+                    <a href="tel:+919999999999"
+                        class="flex-1 text-center py-6 border-2 border-white/60 rounded-3xl text-xl font-semibold flex items-center justify-center gap-x-4 hover:border-[#d4af77]">
+                        <i class="fa-solid fa-phone text-3xl"></i>
+                        <span>CALL NOW</span>
+                    </a>
+                </div>
+
+                <div class="text-xs text-white/40 text-center mt-8 flex items-center justify-center gap-x-2">
+                    <i class="fa-solid fa-lock"></i>
+                    100% SECURE • NO SPAM • INSTANT CONFIRMATION
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-16 border-t border-white/10">
+        <div class="max-w-screen-2xl mx-auto px-6 lg:px-12">
+            <div class="flex flex-wrap justify-between gap-y-10">
+                <!-- Left -->
+                <div>
+                    <div class="flex items-center gap-x-3 mb-6">
+                        <div class="w-9 h-9 bg-[#d4af77] rounded-2xl flex items-center justify-center">
+                            <i class="fa-solid fa-scissors text-[#111111] text-3xl rotate-12"></i>
+                        </div>
+                        <h1 class="heading-font text-3xl">Your Saloon</h1>
+                    </div>
+                    <p class="text-white/60 max-w-xs">Premium unisex salon redefining beauty &amp; grooming in the heart
+                        of Delhi.</p>
+
+                    <div class="flex gap-x-6 mt-8">
+                        <a href="#" class="text-2xl hover:text-[#d4af77]"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="text-2xl hover:text-[#d4af77]"><i class="fa-brands fa-facebook"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="flex flex-wrap gap-x-12 gap-y-8">
+                    <div>
+                        <p class="uppercase text-xs mb-4 tracking-widest text-white/50">Navigation</p>
+                        <div class="flex flex-col gap-y-2 text-sm font-medium">
+                            <a href="#services" onclick="smoothScrollTo('services')"
+                                class="hover:text-[#d4af77]">Services</a>
+                            <a href="#gallery" onclick="smoothScrollTo('gallery')"
+                                class="hover:text-[#d4af77]">Gallery</a>
+                            <a href="#testimonials" onclick="smoothScrollTo('testimonials')"
+                                class="hover:text-[#d4af77]">Reviews</a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="uppercase text-xs mb-4 tracking-widest text-white/50">Company</p>
+                        <div class="flex flex-col gap-y-2 text-sm font-medium">
+                            <a href="#" class="hover:text-[#d4af77]">Our Story</a>
+                            <a href="#" class="hover:text-[#d4af77]">Careers</a>
+                            <a href="#" class="hover:text-[#d4af77]">Press</a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="uppercase text-xs mb-4 tracking-widest text-white/50">Contact</p>
+                        <div class="flex flex-col gap-y-2 text-sm font-medium">
+                            <a href="tel:+919999999999" class="hover:text-[#d4af77]">+91 99999 99999</a>
+                            <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20book%20an%20appointment%20at%20Your%20Saloon"
+                                target="_blank" class="hover:text-[#d4af77]">WhatsApp Us</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final CTA -->
+                <div class="max-w-xs">
+                    <p class="text-white/70">Still deciding? Our team is ready to help you choose the perfect service.
+                    </p>
+                    <a href="https://wa.me/919999999999?text=Hi%20I%20need%20help%20choosing%20a%20service%20at%20Your%20Saloon"
+                        target="_blank"
+                        class="mt-6 block text-center py-4 border border-[#d4af77] text-[#d4af77] rounded-3xl font-semibold">TALK
+                        TO OUR STYLISTS →</a>
+                </div>
+            </div>
+
+            <div
+                class="text-white/40 text-xs flex flex-col md:flex-row justify-between items-center mt-16 pt-8 border-t border-white/10">
+                <p>© 2026 Your Saloon • All Rights Reserved</p>
+                <p class="mt-2 md:mt-0">Designed for maximum bookings • Made with elegance in Delhi</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20book%20an%20appointment%20at%20Your%20Saloon"
+        target="_blank"
+        class="floating-whatsapp fixed bottom-8 right-8 z-50 bg-[#25D366] text-white shadow-2xl shadow-[#25D366]/50 w-16 h-16 rounded-3xl flex items-center justify-center text-4xl hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        /**
+         * Main script for Your Saloon website
+         * Premium, modern, high-converting single-page site
+         */
+
+        // Tailwind configuration
+        function initializeTailwind() {
+            return {
+                config(userConfig = {}) {
+                    return {
+                        content: [],
+                        theme: {
+                            extend: {
+                                colors: {
+                                    gold: '#d4af77'
+                                }
+                            }
+                        },
+                        plugins: [],
+                        ...userConfig,
+                    }
+                },
+                theme(userTheme = {}) {
+                    return {
+                        ...this.defaultTheme(),
+                        ...userTheme,
+                    }
+                },
+                defaultTheme() {
+                    return {
+                        fontFamily: {
+                            sans: ['Poppins', 'system-ui', 'sans-serif'],
+                            serif: ['Playfair Display', 'serif']
+                        }
+                    }
+                }
+            }
+        }
+
+        // Smooth scroll with offset for navbar
+        function smoothScrollTo(section) {
+            const element = document.getElementById(section)
+            if (element) {
+                const navHeight = 80
+                const elementPosition = element.getBoundingClientRect().top
+                const offsetPosition = elementPosition + window.scrollY - navHeight
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                })
+            }
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu')
+            const icon = document.getElementById('hamburgerIcon')
+
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden')
+                menu.classList.add('flex', 'flex-col')
+                icon.classList.replace('fa-bars', 'fa-xmark')
+            } else {
+                menu.classList.add('hidden')
+                menu.classList.remove('flex', 'flex-col')
+                icon.classList.replace('fa-xmark', 'fa-bars')
+            }
+        }
+
+        // Scroll progress bar
+        function initScrollProgress() {
+            const progressBar = document.getElementById('scrollProgress')
+
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY
+                const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight
+                const scrollPercent = scrollTop / docHeight * 100
+                progressBar.style.setProperty('--scroll', `${scrollPercent}%`)
+            })
+        }
+
+        // Navbar scroll effect
+        function initNavbarEffect() {
+            const navbar = document.getElementById('navbar')
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.style.boxShadow = '0 10px 15px -3px rgb(0 0 0 / 0.3)'
+                } else {
+                    navbar.style.boxShadow = ''
+                }
+            })
+        }
+
+        // Fake live booking counter animation (subtle trust signal)
+        function animateBookingCounter() {
+            const counterEl = document.createElement('div')
+            counterEl.className = 'fixed bottom-24 right-8 bg-white/10 text-white text-xs font-medium px-4 py-1 rounded-3xl flex items-center gap-x-2 hidden lg:flex'
+            counterEl.innerHTML = `
+                <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                14 people booked today
+            `
+            document.body.appendChild(counterEl)
+
+            // Show after 8 seconds
+            setTimeout(() => {
+                counterEl.style.display = 'flex'
+            }, 8000)
+
+            // Random live updates
+            setInterval(() => {
+                if (counterEl.style.display === 'flex') {
+                    const num = Math.floor(Math.random() * 4) + 1
+                    counterEl.innerHTML = `
+                        <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                        +${num} booked in last 10 mins
+                    `
+                    setTimeout(() => {
+                        counterEl.innerHTML = `
+                            <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                            14 people booked today
+                        `
+                    }, 2800)
+                }
+            }, 15000)
+        }
+
+        // Main initialization
+        function initializeWebsite() {
+            // Tailwind
+            const config = initializeTailwind().config()
+            document.documentElement.setAttribute('data-tailwind-config', JSON.stringify(config))
+
+            // Mobile menu
+            const mobileBtn = document.getElementById('mobileMenuBtn')
+            if (mobileBtn) mobileBtn.addEventListener('click', toggleMobileMenu)
+
+            // Scroll progress & navbar
+            initScrollProgress()
+            initNavbarEffect()
+
+            // Fake live counter
+            animateBookingCounter()
+
+            console.log('%c✅ Your Saloon premium website loaded successfully. Ready to convert visitors into bookings!', 'color:#d4af77; font-family:monospace; font-size:11px')
+        }
+
+        // Launch everything when DOM is ready
+        window.onload = initializeWebsite
+    </script>
+</body>
+
+</html>
